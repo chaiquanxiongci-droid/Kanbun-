@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漢文句法62</title>
+<style>
+body{font-family:sans-serif;background:#f8fafc;color:#1e293b;margin:0;padding:10px;line-height:1.4}
+.w{max-width:600px;margin:0 auto}h1{font-size:1.1rem;text-align:center;margin:4px 0 8px}
+.st{display:flex;justify-content:space-around;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;margin-bottom:8px;font-size:.78rem;text-align:center}.st b{display:block;font-size:1rem;color:#2563eb}
+.tb{display:flex;gap:6px;margin-bottom:8px}.t{flex:1;padding:9px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;font-weight:bold}.t.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.bx{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:8px}
+.b{display:block;width:100%;padding:11px;margin:6px 0;border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;font-size:.9rem;text-align:left;font-weight:bold}
+.b.p{background:#2563eb;color:#fff;border:none;text-align:center}.b.w{background:#fff1f2;border-color:#fda4af;color:#be123c}.b.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.b.ng{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.mb{padding:5px 9px;border-radius:6px;border:1px solid #16a34a;background:#fff;color:#16a34a;font-size:.78rem;font-weight:bold;margin-top:5px}.mb.on{background:#16a34a;color:#fff}
+.q{background:#f1f5f9;padding:12px;border-radius:8px;text-align:center;margin:6px 0;font-size:1.3rem;font-weight:bold}.fb{background:#f1f5f9;padding:10px;border-radius:8px;font-size:.82rem;margin-top:6px}.hd{display:none}
+.mk{background:#ef4444;color:#ef4444;padding:1px 5px;border-radius:4px;display:inline-block}.mk.on{background:#fee2e2;color:#991b1b}.tg{background:#fee2e2;color:#dc2626;font-size:.68rem;padding:1px 4px;border-radius:4px;margin-left:4px}
+.ch{padding:4px 8px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;font-size:.75rem;font-weight:bold}.ch.on{background:#1e293b;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{border-bottom:1px solid #e2e8f0;padding:6px 2px;text-align:left}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>漢文 重要句法マスター（全62項目）</h1>
+<div class="st"><div>正答率<b id="sr">0%</b></div><div>苦手<b id="sw" style="color:#dc2626">0問</b></div><div>覚えた済<b id="sm" style="color:#16a34a">0/62</b></div></div>
+<div class="tb"><button class="t on" id="t1">クイズ演習</button><button class="t" id="t2">問題一覧・選択</button></div>
+<div id="v1">
+  <div id="s1" class="bx">
+    <div style="margin-bottom:6px;font-size:.8rem"><label><input type="checkbox" id="sh" checked> シャッフル（各15問・覚えた済除外）</label></div>
+    <button class="b w" id="bw">🔥 苦手克服モード（0問）</button>
+    <button class="b" id="bn">① 否定形（1〜30番）</button>
+    <button class="b" id="bi">② 疑問形（31〜44番）</button>
+    <button class="b" id="br">③ 反語形（45〜62番）</button>
+    <div style="text-align:right;margin-top:8px"><button id="rs" style="font-size:.72rem;color:#64748b;background:none;border:none;text-decoration:underline">リセット</button></div>
+  </div>
+  <div id="s2" class="bx hd"><div id="cn" style="font-size:.8rem;color:#64748b"></div><div class="q" id="qk"></div><div id="op"></div><div id="fb" class="fb hd"></div><button class="b p hd" id="nx">次へ</button></div>
+  <div id="s3" class="bx hd"><div id="sc" style="font-size:1.5rem;font-weight:bold;text-align:center;color:#2563eb;margin:6px 0"></div><button class="b p hd" id="rt">間違えた問題だけ再テスト</button><button class="b" id="mn" style="text-align:center">メニューに戻る</button><div id="rv" style="margin-top:8px;font-size:.82rem"></div></div>
+</div>
+<div id="v2" class="bx hd">
+  <button class="b p" id="bp" style="margin:0 0 8px">🎯 選んだ 0 問をテストする</button>
+  <div style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap"><button class="ch on" id="fall">全62</button><button class="ch" id="fweak">🔥苦手</button><button class="ch" id="fmst">✅覚えた済</button><button class="ch" id="sa" style="margin-left:auto">全選択</button><button class="ch" id="sc2">解除</button></div>
+  <div style="margin-bottom:6px;font-size:.72rem;color:#64748b">🎯=出題選択 / 🔥=苦手 / ✅=覚えた(除外) / 赤枠タップ表示</div>
+  <table><thead><tr><th style="width:22px">🎯</th><th style="width:22px">🔥</th><th style="width:22px">✅</th><th>句法・読み意味</th></tr></thead><tbody id="tb"></tbody></table>
+</div>
+</div>
+<script>
+const R=`1|neg|不〜|〜(セ)ず|〜しない・〜でない
+2|neg|非〜|〜にあらず|〜でない
+3|neg|無・莫＋体言|体言なし|体言がない
+4|neg|無・莫＋用言|用言(スル)なし|用言しない
+5|neg|未〜|いまだ〜(セ)ず|まだ〜しない
+6|neg|勿・毋・莫〜|〜(スル)なかれ|〜してはいけない
+7|neg|不能〜|〜(スル)あたはず|〜できない
+8|neg|不得〜|〜(スル)をえず|〜できない
+9|neg|不可〜|〜(ス)べからず|〜できない・禁止
+10|neg|不常〜|つねには〜(セ)ず|いつも〜とは限らない
+11|neg|不必〜|かならずしも〜(セ)ず|必ずしも〜とは限らない
+12|neg|不倶〜|ともには〜(セ)ず|二つとも〜できない
+13|neg|不復〜|また〜(セ)ず|二度と〜しない
+14|neg|必不〜|かならず〜(セ)ず|絶対に〜しない
+15|neg|常不〜|つねに〜(セ)ず|いつも〜しない
+16|neg|無（莫）不〜|〜(セ)ざるなし|〜しないものはない
+17|neg|非不〜|〜(セ)ざるにあらず|〜しないのではない
+18|neg|無（莫）非〜|〜にあらざるなし|〜でないものはない
+19|neg|非無〜|〜なきにあらず|〜がないわけではない
+20|neg|無A不B|AとしてB(セ)ざるなし|どんなAもBしないものはない
+21|neg|無A無B|AとしてBなきはなし|どんなAもBのないものはない
+22|neg|不可不〜|〜(セ)ざるべからず|〜しなければならない
+23|neg|不忍不〜|〜(セ)ざるにしのびず|〜せずにはいられない
+24|neg|不得不〜|〜(セ)ざるをえず|〜しないわけにはいかない
+25|neg|不必不〜|かならずしも〜(セ)ずんばあらず|必ずしも〜しないとは限らない
+26|neg|未嘗不〜|いまだかつて〜(セ)ずんばあらず|これまで〜しなかったことはない
+27|neg|不為不〜|〜(セ)ずとなさず|〜しないとは言えない
+28|neg|不敢〜|あへて〜(セ)ず|わざわざ〜しようとしない
+29|neg|無敢〜|あへて〜(スル)なし|わざわざ〜しない
+30|neg|不可勝〜/無A無B|あへて〜なかれ/AとなくBとなく|決して〜するな/区別なく
+31|int|何（胡・奚）〜乎|なんぞ〜(ズル)や|どうして〜か
+32|int|安（悪・焉）〜乎|いづくんぞ〜(ズル)や|どうして〜か
+33|int|安（悪・焉）〜哉|いづくにか〜(ズル)や|どこに〜か
+34|int|何〜哉|なにをか〜(ズル)や|なにを〜か
+35|int|何（胡・奚）〜|なんぞ〜(ズル)|どうして〜か
+36|int|誰（孰）か〜|たれか〜(ズル)|だれが〜か
+37|int|A与B孰〜|AとBといづれか〜|AとBどちらが〜か
+38|int|〜乎（哉・邪・耶）|〜か・〜や|〜か
+39|int|何以〜（何故〜）|なにをもつてか〜|どうやって・どうして〜か
+40|int|何処〜/幾回〜|いづくにか〜/いくたびか〜|どこに〜か/何回〜か
+41|int|何也/幾何|なんぞや/いくばくぞ|どうしてか/どれくらいか
+42|int|何如/如何|いかん/いかん(セン)|どのようか/どうしたらよいか
+43|int|如（奈・若）O何|Oをいかん(セン)|Oをどうしたらよいか
+44|int|〜不（否）|〜やいなや|〜かどうか
+45|rhe|何（胡・奚）〜哉|なんぞ〜(セン)や|どうして〜か、いや〜ない
+46|rhe|安（悪・焉）〜哉|いづくんぞ〜(セン)や|どうして〜か、いや〜ない
+47|rhe|安（悪・焉）〜哉|いづくにか〜(セン)や|どこに〜か、いやどこにも〜ない
+48|rhe|何（胡・奚）〜|なんぞ〜(セン)|どうして〜か、いや〜ない
+49|rhe|誰（孰）〜哉|たれか〜(セン)や|だれが〜か、いやだれも〜ない
+50|rhe|〜乎（哉・邪・耶）|〜(セン)や|〜か、いや〜ない
+51|rhe|何以〜/何為〜|なにをもつてか〜/なんすれぞ〜|どうして〜か、いや〜ない
+52|rhe|幾A〜|いくばくのAか〜(セン)|どれだけのAが〜か、いやほとんどない
+53|rhe|如何〜|いかんぞ〜(セン)|どうして〜か、いや〜ない
+54|rhe|如〜何/〜如何|〜をいかんせん|〜をどうできようか、いやできない
+55|rhe|豈〜乎（哉）|あに〜(セン)や|どうして〜か、いや〜ない
+56|rhe|寧〜哉|あに〜(セン)や|どうして〜か、いや〜ない
+57|rhe|独〜哉|ひとり〜(セン)や|どうして〜だけか、いや〜だけではない
+58|rhe|何（胡・奚）不〜|なんぞ〜(セ)ざる|どうして〜しないのか（すればよいのに）
+59|rhe|何必〜|なんぞかならずしも〜(セン)|どうして〜する必要があろうか、いやない
+60|rhe|何〜之有|なんの〜かこれあらん|どうして〜があろうか、いやありはしない
+61|rhe|敢不〜(乎)|あへて〜(セ)ざらんや|どうして〜しないだろうか、いやきっとする
+62|rhe|君不見〜|きみみずや〜|君は見たことがあるだろう（〜ではないか）`;
+const D=R.trim().split('\n').map(l=>{const p=l.split('|');return{id:p[0],c:p[1],k:p[2],y:p[3],m:p[4]}});
+let pl=[],ix=0,an=[],ct='neg',fl='all',pk={},sv=JSON.parse(localStorage.getItem('kb3')||'{"t":0,"o":0,"w":{},"m":{}}');if(!sv.m)sv.m={};
+const save=()=>localStorage.setItem('kb3',JSON.stringify(sv)),sf=a=>{const c=[...a];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c},$=id=>document.getElementById(id);
+function up(){$('sr').textContent=(sv.t?Math.round(sv.o/sv.t*100):0)+'%';const wc=Object.keys(sv.w).filter(k=>sv.w[k]>0&&!sv.m[k]).length,mc=Object.keys(sv.m).filter(k=>sv.m[k]).length;$('sw').textContent=wc+'問';$('sm').textContent=mc+'/62';$('bw').textContent=`🔥 苦手克服モード（現在 ${wc} 問）`;const cnt=c=>D.filter(x=>x.c===c&&!sv.m[x.id]).length;$('bn').textContent=`① 否定形（残り ${cnt('neg')}/30問）`;$('bi').textContent=`② 疑問形（残り ${cnt('int')}/14問）`;$('br').textContent=`③ 反語形（残り ${cnt('rhe')}/18問）`;}up();
+function go(c,cus){ct=c;if(cus)pl=$('sh').checked?sf(cus):cus;else if(c==='weak'){const w=Object.keys(sv.w).filter(k=>sv.w[k]>0&&!sv.m[k]).sort((a,b)=>sv.w[b]-sv.w[a]);if(!w.length){alert('苦手問題がありません');return;}pl=w.map(id=>D.find(x=>x.id===id)).slice(0,15);}else{const l=D.filter(x=>x.c===c&&!sv.m[x.id]);if(!l.length){alert('すべて覚えた済です');return;}pl=($('sh').checked?sf(l):l).slice(0,15);}ix=0;an=[];$('v2').classList.add('hd');$('v1').classList.remove('hd');$('t1').classList.add('on');$('t2').classList.remove('on');$('s1').classList.add('hd');$('s3').classList.add('hd');$('s2').classList.remove('hd');dp();}
+function dp(){const q=pl[ix],wc=sv.w[q.id]||0;$('cn').innerHTML=`問題 ${ix+1}/${pl.length}（No.${q.id}）${wc?`<span class="tg">苦手×${wc}</span>`:''}`;$('qk').textContent=q.k;$('fb').classList.add('hd');$('nx').classList.add('hd');const opts=sf([q,...sf(D.filter(x=>x.id!==q.id&&x.c===q.c)).slice(0,3)]),bx=$('op');bx.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='b';b.innerHTML=`${o.y}<br><span style="font-size:.78rem;font-weight:normal;color:#475569">意味：${o.m}</span>`;b.onclick=()=>ck(b,o,q);bx.appendChild(b);});}
+window.tm=(id,b)=>{sv.m[id]=!sv.m[id];if(sv.m[id])sv.w[id]=0;save();up();b.classList.toggle('on',!!sv.m[id]);b.textContent=sv.m[id]?'✅ 覚えた済（除外中）':'✅ もう覚えた（除外）';};
+function ck(b,s,q){document.querySelectorAll('#op .b').forEach(x=>x.disabled=true);const ok=s.id===q.id;b.classList.add(ok?'ok':'ng');sv.t++;if(ok){sv.o++;if(sv.w[q.id]>0)sv.w[q.id]--;}else{sv.w[q.id]=(sv.w[q.id]||0)+1;sv.m[q.id]=false;}save();up();an.push({q,s,ok});const fb=$('fb');fb.innerHTML=`<b>${ok?'〇 正解！':'× 不正解'}</b><br>正解：${q.y}（${q.m}）<br><button class="mb ${sv.m[q.id]?'on':''}" onclick="tm('${q.id}',this)">${sv.m[q.id]?'✅ 覚えた済（除外中）':'✅ もう覚えた（除外）'}</button>`;fb.classList.remove('hd');const nx=$('nx');nx.textContent=ix+1<pl.length?'次の問題へ':'結果を見る';nx.classList.remove('hd');}
+$('nx').onclick=()=>{ix++;ix<pl.length?dp():ed()};
+function ed(){$('s2').classList.add('hd');$('s3').classList.remove('hd');$('sc').textContent=`${an.filter(a=>a.ok).length} / ${an.length} 問正解`;const w=an.filter(a=>!a.ok),rt=$('rt');if(w.length){rt.classList.remove('hd');rt.textContent=`間違えた ${w.length} 問だけ再テスト`}else rt.classList.add('hd');$('rv').innerHTML=an.map(a=>`<div style="border-bottom:1px solid #e2e8f0;padding:6px 0"><b>${a.ok?'〇':'×'} [${a.q.id}] ${a.q.k}</b><br>正解：${a.q.y}（${a.q.m}）<br><button class="mb ${sv.m[a.q.id]?'on':''}" onclick="tm('${a.q.id}',this)">${sv.m[a.q.id]?'✅ 覚えた済':'✅ もう覚えた'}</button></div>`).join('');}
+function gf(){return fl==='weak'?D.filter(i=>sv.w[i.id]>0&&!sv.m[i.id]):fl==='mst'?D.filter(i=>sv.m[i.id]):D;}
+function upb(){$('bp').textContent=`🎯 選んだ ${Object.keys(pk).filter(k=>pk[k]).length} 問をテストする`;}
+function dl(){const l=gf(),tb=$('tb');upb();if(!l.length){tb.innerHTML='該当項目なし';return;}tb.innerHTML=l.map(i=>`<tr><td><input type="checkbox" ${pk[i.id]?'checked':''} onchange="tp('${i.id}',this.checked)"></td><td><input type="checkbox" ${sv.w[i.id]>0?'checked':''} onchange="tw('${i.id}',this.checked)"></td><td><input type="checkbox" ${sv.m[i.id]?'checked':''} onchange="tmm('${i.id}',this.checked)"></td><td><b>[${i.id}] ${i.k}</b>${sv.w[i.id]>0?`×${sv.w[i.id]}`:''}<br><span class="mk" onclick="this.classList.toggle('on')">${i.y}（${i.m}）</span></td></tr>`).join('');}
+window.tp=(id,c)=>{pk[id]=c;upb()};window.tw=(id,c)=>{sv.w[id]=c?Math.max(sv.w[id]||0,1):0;if(c)sv.m[id]=false;save();up();if(fl!=='all')dl()};window.tmm=(id,c)=>{sv.m[id]=c;if(c)sv.w[id]=0;save();up();if(fl!=='all')dl()};
+$('sa').onclick=()=>{gf().forEach(i=>pk[i.id]=true);dl()};$('sc2').onclick=()=>{pk={};dl()};$('bp').onclick=()=>{const l=D.filter(i=>pk[i.id]);if(!l.length){alert('🎯にチェックを入れてください');return;}go('pick',l)};
+['all','weak','mst'].forEach(f=>$('f'+f).onclick=()=>{fl=f;['all','weak','mst'].forEach(x=>$('f'+x).classList.toggle('on',x===f));dl()});
+$('rt').onclick=()=>go(ct,an.filter(a=>!a.ok).map(a=>a.q));$('mn').onclick=()=>{$('s3').classList.add('hd');$('s1').classList.remove('hd')};
+$('bw').onclick=()=>go('weak');$('bn').onclick=()=>go('neg');$('bi').onclick=()=>go('int');$('br').onclick=()=>go('rhe');
+$('rs').onclick=()=>{if(confirm('リセットしますか？')){sv={t:0,o:0,w:{},m:{}};pk={};save();up();dl();}};
+$('t1').onclick=()=>{$('t1').classList.add('on');$('t2').classList.remove('on');$('v1').classList.remove('hd');$('v2').classList.add('hd')};
+$('t2').onclick=()=>{$('t2').classList.add('on');$('t1').classList.remove('on');$('v2').classList.remove('hd');$('v1').classList.add('hd');dl()};
+</script>
+</body>
+</html>
